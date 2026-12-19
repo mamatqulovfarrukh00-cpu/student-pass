@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход администратора</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<header class="header">
+    <div class="container">
+        <h1>Student Pass System</h1>
+        <p>Система пропусков общежития</p>
+    </div>
+</header>
+
+<main class="main">
+    <div class="login-container">
+        <h2>Вход администратора</h2>
+        <p>Введите логин и пароль</p>
+
+        <form action="/login/admin" method="post">
+            <label>Логин</label>
+            <input type="text" name="username" placeholder="Введите логин" required>
+
+            <label>Пароль</label>
+            <input type="password" name="password" placeholder="Введите пароль" required>
+
+            <button type="submit" class="btn">Войти</button>
+        </form>
+
+        <a href="/">Вернуться на главную</a>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Редактировать студента</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<header class="header">
+    <div class="container">
+        <h1>Редактировать студента</h1>
+    </div>
+</header>
+
+<main class="main">
+    <div class="login-container">
+        <h2>Изменение данных студента</h2>
+
+        <form>
+            <label>Имя</label>
+            <input type="text" name="first_name">
+
+            <label>Фамилия</label>
+            <input type="text" name="last_name">
+
+            <label>Номер телефона</label>
+            <input type="tel" name="phone">
+
+            <label>Тип учебного заведения</label>
+            <select name="institution_type">
+                <option>Университет</option>
+                <option>Колледж</option>
+            </select>
+
+            <label>Название учебного заведения</label>
+            <input type="text" name="institution_name">
+
+            <label>Курс</label>
+            <input type="number" name="course">
+
+            <label>Группа</label>
+            <input type="text" name="group_name">
+
+            <label>Номер комнаты</label>
+            <input type="text" name="room_number">
+
+            <label>Номер пропуска</label>
+            <input type="text" name="pass_number">
+
+            <button type="submit" class="btn">Сохранить изменения</button>
+        </form>
+
+        <a href="/students">Назад к списку</a>
+    </div>
+</main>
+</body>
+</html>
+
+
+

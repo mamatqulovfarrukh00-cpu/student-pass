@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Добавить студента</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Добавить студента</h1>
+
+    <form action="/students/add" method="post" enctype="multipart/form-data">
+
+        <label>Имя</label>
+        <input type="text" name="first_name" required>
+
+        <label>Фамилия</label>
+        <input type="text" name="last_name" required>
+
+        <label>Номер телефона</label>
+        <input type="text" name="phone">
+
+        <label>Фото студента</label>
+        <input type="file" name="photo" accept="image/*">
+
+        <label>Тип учебного заведения</label>
+        <select name="institution_type">
+            <option value="Университет">Университет</option>
+            <option value="Колледж">Колледж</option>
+        </select>
+
+        <label>Название учебного заведения</label>
+        <input type="text" name="institution_name">
+
+        <label>Курс</label>
+        <input type="text" name="course">
+
+        <label>Группа</label>
+        <input type="text" name="group_name">
+
+        <label>Номер комнаты</label>
+        <input type="text" name="room_number">
+
+        <label>Оплачено с</label>
+        <input type="date" name="paid_from" required>
+
+        <label>Оплачено до</label>
+        <input type="date" name="paid_until" required>
+
+        <label>Номер общежития</label>
+        <select name="dormitory_number" required>
+            <option value="">Выберите общежитие</option>
+            <option value="1">Общежитие №1</option>
+            <option value="2">Общежитие №2</option>
+            <option value="3">Общежитие №3</option>
+            <option value="4">Общежитие №4</option>
+        </select>
+
+        <button type="submit">Сохранить</button>
+    </form>
+</div>
+
+</body>
+</html>
+
+
+

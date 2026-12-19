@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль студента</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Профиль студента</h1>
+
+    <div class="student-profile">
+
+        {% if student.photo %}
+        <img src="{{ student.photo }}"
+             alt="Фото студента"
+             width="150"
+             height="150"
+             style="object-fit: cover; border-radius: 12px;">
+        {% endif %}
+
+        <h2>{{ student.first_name }} {{ student.last_name }}</h2>
+
+        <p><b>Имя:</b> {{ student.first_name }}</p>
+        <p><b>Фамилия:</b> {{ student.last_name }}</p>
+        <p><b>Телефон:</b> {{ student.phone or "Не указан" }}</p>
+        <p><b>Тип учебного заведения:</b> {{ student.institution_type or "Не указано" }}</p>
+        <p><b>Учебное заведение:</b> {{ student.institution_name or "Не указано" }}</p>
+        <p><b>Курс:</b> {{ student.course or "Не указан" }}</p>
+        <p><b>Группа:</b> {{ student.group_name or "Не указана" }}</p>
+        <p><b>Номер комнаты:</b> {{ student.room_number or "Не указан" }}</p>
+        <p><b>Оплачено с:</b> {{ student.paid_from or "Не указано" }}</p>
+        <p><b>Оплачено до:</b> {{ student.paid_until or "Не указано" }}</p>
+        <p><b>Номер общежития:</b> {{ student.dormitory_number or "Не указан" }}</p>
+
+        <a href="{{ '/guard/students' if source == 'guard' else '/students' }}"
+   class="btn">Назад</a>
+
+    </div>
+</div>
+
+</body>
+</html>

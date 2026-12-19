@@ -1,0 +1,426 @@
+:root {
+    --blue: #38a9e8;
+    --blue-dark: #1687ca;
+    --blue-light: #e7f5ff;
+    --sky: #b9e5ff;
+    --white: #ffffff;
+    --background: #f3faff;
+    --text: #243746;
+    --muted: #718596;
+    --border: #d9eaf5;
+    --shadow: 0 8px 25px rgba(48, 143, 197, 0.10);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+.header {
+    background: linear-gradient(120deg, #39a9e8, #78caff);
+    color: white;
+    padding: 25px 20px;
+    box-shadow: var(--shadow);
+}
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.header h1 {
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.header p {
+    font-size: 14px;
+    opacity: 0.95;
+}
+
+.main {
+    width: 90%;
+    max-width: 1100px;
+    margin: 45px auto;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 35px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+.login-container h2 {
+    color: var(--blue-dark);
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.login-container > p {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.welcome {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.welcome h2 {
+    color: var(--blue-dark);
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    color: var(--muted);
+}
+
+.role-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.role-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 30px 25px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: 0.25s ease;
+}
+
+.role-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--blue);
+}
+
+.role-icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.role-card h3 {
+    color: var(--blue-dark);
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.role-card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.btn {
+    display: inline-block;
+    width: 100%;
+    padding: 13px 18px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 10px;
+    background: var(--blue);
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn:hover {
+    background: var(--blue-dark);
+    transform: translateY(-2px);
+}
+
+button {
+    font-family: inherit;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+label {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #fbfdff;
+    color: var(--text);
+    font-size: 15px;
+    outline: none;
+    transition: 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(56, 169, 232, 0.13);
+}
+
+input::placeholder {
+    color: #a5b7c5;
+}
+
+input[type="file"] {
+    background: var(--blue-light);
+    cursor: pointer;
+}
+
+input[type="search"] {
+    margin: 15px 0;
+}
+
+a {
+    color: var(--blue-dark);
+    text-decoration: none;
+}
+
+.login-container > a {
+    display: inline-block;
+    margin-top: 20px;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.student-list {
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 12px;
+    background: var(--blue-light);
+    border: 1px solid var(--border);
+}
+
+.student-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px;
+    margin-bottom: 10px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.student-item:last-child {
+    margin-bottom: 0;
+}
+
+.student-item h3 {
+    color: var(--blue-dark);
+}
+
+.student-photo {
+    width: 150px;
+    height: 150px;
+    margin: 20px auto;
+    overflow: hidden;
+    border-radius: 50%;
+    border: 5px solid var(--sky);
+    background: var(--blue-light);
+}
+
+.student-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.login-container > p {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.pass-card {
+    margin: 25px 0;
+    padding: 25px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #36a9e8, #8bd1ff);
+    color: white;
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+
+.pass-card h3 {
+    font-size: 25px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.pass-card p {
+    margin-top: 8px;
+}
+
+.footer {
+    padding: 25px 15px;
+    margin-top: 60px;
+    background: #e4f4ff;
+    color: var(--muted);
+    text-align: center;
+    font-size: 13px;
+}
+
+.footer p {
+    margin: 4px 0;
+}
+
+@media (max-width: 700px) {
+    .header {
+        padding: 20px 15px;
+    }
+
+    .header h1 {
+        font-size: 22px;
+    }
+
+    .main {
+        width: 94%;
+        margin: 25px auto;
+    }
+
+    .login-container {
+        padding: 23px 18px;
+    }
+
+    .welcome h2 {
+        font-size: 25px;
+    }
+
+    .role-cards {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .role-card {
+        padding: 25px 18px;
+    }
+
+    .student-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer {
+        margin-top: 35px;
+    }
+}
+/* STUDENT PROFILE ONLY */
+
+.student-profile {
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #dce8f1;
+    border-radius: 16px;
+    box-shadow: 0 6px 25px rgba(30, 80, 120, 0.08);
+}
+
+.student-profile img {
+    display: block;
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 4px solid #e7f5ff;
+    margin: 0 auto 20px;
+}
+
+.student-profile h2 {
+    text-align: center;
+    color: #1687ca;
+    margin-bottom: 25px;
+}
+
+.student-profile p {
+    padding: 12px 15px;
+    margin: 8px 0;
+    background: #f0f8ff;
+    border-radius: 8px;
+    border-left: 4px solid #38a9e8;
+    font-size: 15px;
+}
+
+.student-profile b {
+    color: #244b69;
+}
+
+.student-profile .btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 11px 22px;
+    background: #249bd6;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.student-profile .btn:hover {
+    background: #1476b3;
+}
+
+/* Responsive dizayn uchun media query */
+@media (max-width: 600px) {
+    .student-profile {
+        padding: 18px;
+    }
+
+    .student-profile p {
+        font-size: 14px;
+    }
+}
+/* STUDENTS LIST WIDTH */
+
+.student-list {
+    width: 100%;
+    max-width: 1200px;
+    margin: 25px auto;
+}
+
+.student-item {
+    width: 100%;
+    padding: 25px;
+    margin: 18px 0;
+    box-sizing: border-box;
+}
+
+.login-container {
+    max-width: 1200px;
+    width: 95%;
+}

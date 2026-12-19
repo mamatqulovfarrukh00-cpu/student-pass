@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список студентов</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="container">
+        <h1>Список студентов</h1>
+        <p>Система пропусков общежития</p>
+    </div>
+</header>
+
+<main class="main">
+    <div class="login-container">
+        <h2>Студенты общежития</h2>
+
+        <input type="search" id="search"
+               placeholder="Поиск по фамилии...">
+
+        <a href="/students/add" class="btn">Добавить студента</a>
+
+        <div class="student-list">
+
+            {% for student in students %}
+            <div class="student-item">
+
+                {% if student.photo %}
+                <img src="{{ student.photo }}"
+                     alt="Фото студента"
+                     width="80"
+                     height="80"
+                     style="object-fit: cover; border-radius: 10px;">
+                {% endif %}
+
+                <h3>{{ student.first_name }} {{ student.last_name }}</h3>
+
+                <p>Телефон: {{ student.phone or "Не указан" }}</p>
+                <p>Учебное заведение: {{ student.institution_name or "Не указано" }}</p>
+                <p>Курс: {{ student.course or "Не указан" }}</p>
+                <p>Группа: {{ student.group_name or "Не указана" }}</p>
+                <p>Комната: {{ student.room_number or "Не указана" }}</p>
+                <p>Общежитие №{{ student.dormitory_number or "—" }}</p>
+
+                <a href="/students/{{ student.id }}">Подробнее</a>
+
+            </div>
+            <hr>
+            {% else %}
+            <p>Студенты пока не добавлены.</p>
+            {% endfor %}
+
+        </div>
+
+        <a href="/admin/dashboard">Назад в панель администратора</a>
+    </div>
+</main>
+
+<script>
+document.getElementById("search").addEventListener("input", function() {
+    const query = this.value.toLowerCase();
+
+    document.querySelectorAll(".student-item").forEach(item => {
+        item.style.display =
+            item.textContent.toLowerCase().includes(query) ? "" : "none";
+    });
+});
+</script>
+
+</body>
+</html>
+
+
+
