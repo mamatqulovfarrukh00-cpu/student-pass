@@ -7,53 +7,65 @@
     <link rel="stylesheet" href="/static/css/style.css">
 </head>
 <body>
-<header class="header">
-    <div class="container">
-        <h1>Редактировать студента</h1>
-    </div>
-</header>
 
-<main class="main">
-    <div class="login-container">
-        <h2>Изменение данных студента</h2>
+<div class="container">
+    <h1>Редактировать студента</h1>
 
-        <form>
-            <label>Имя</label>
-            <input type="text" name="first_name">
+    <form action="/students/{{ student.id }}/edit" method="post" enctype="multipart/form-data">
 
-            <label>Фамилия</label>
-            <input type="text" name="last_name">
+        <label>Имя</label>
+        <input type="text" name="first_name" value="{{ student.first_name }}" required>
 
-            <label>Номер телефона</label>
-            <input type="tel" name="phone">
+        <label>Фамилия</label>
+        <input type="text" name="last_name" value="{{ student.last_name }}" required>
 
-            <label>Тип учебного заведения</label>
-            <select name="institution_type">
-                <option>Университет</option>
-                <option>Колледж</option>
-            </select>
+        <label>Номер телефона</label>
+        <input type="text" name="phone" value="{{ student.phone or '' }}">
 
-            <label>Название учебного заведения</label>
-            <input type="text" name="institution_name">
+        <label>Фото студента</label>
+        {% if student.photo %}
+            <img src="{{ student.photo }}" width="100" alt="Фото студента">
+        {% endif %}
+        <input type="file" name="photo" accept="image/*">
 
-            <label>Курс</label>
-            <input type="number" name="course">
+        <label>Тип учебного заведения</label>
+        <select name="institution_type">
+            <option value="Университет" {% if student.institution_type == "Университет" %}selected{% endif %}>Университет</option>
+            <option value="Колледж" {% if student.institution_type == "Колледж" %}selected{% endif %}>Колледж</option>
+        </select>
 
-            <label>Группа</label>
-            <input type="text" name="group_name">
+        <label>Название учебного заведения</label>
+        <input type="text" name="institution_name" value="{{ student.institution_name or '' }}">
 
-            <label>Номер комнаты</label>
-            <input type="text" name="room_number">
+        <label>Курс</label>
+        <input type="text" name="course" value="{{ student.course or '' }}">
 
-            <label>Номер пропуска</label>
-            <input type="text" name="pass_number">
+        <label>Группа</label>
+        <input type="text" name="group_name" value="{{ student.group_name or '' }}">
 
-            <button type="submit" class="btn">Сохранить изменения</button>
-        </form>
+        <label>Номер комнаты</label>
+        <input type="text" name="room_number" value="{{ student.room_number or '' }}">
 
-        <a href="/students">Назад к списку</a>
-    </div>
-</main>
+        <label>Оплачено с</label>
+        <input type="date" name="paid_from" value="{{ student.paid_from }}" required>
+
+        <label>Оплачено до</label>
+        <input type="date" name="paid_until" value="{{ student.paid_until }}" required>
+
+        <label>Номер общежития</label>
+        <select name="dormitory_number" required>
+            <option value="1" {% if student.dormitory_number == "1" %}selected{% endif %}>Общежитие №1</option>
+            <option value="2" {% if student.dormitory_number == "2" %}selected{% endif %}>Общежитие №2</option>
+            <option value="3" {% if student.dormitory_number == "3" %}selected{% endif %}>Общежитие №3</option>
+            <option value="4" {% if student.dormitory_number == "4" %}selected{% endif %}>Общежитие №4</option>
+        </select>
+
+        <button type="submit" class="btn">Сохранить</button>
+        <a href="/students/{{ student.id }}" class="btn">Отмена</a>
+
+    </form>
+</div>
+
 </body>
 </html>
 

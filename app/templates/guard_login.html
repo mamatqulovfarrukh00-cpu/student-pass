@@ -3,59 +3,67 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Список студентов</title>
+
+    <title>Вход для охранника</title>
+
     <link rel="stylesheet" href="/static/css/style.css">
 </head>
+
 <body>
 
 <header class="header">
     <div class="container">
-        <h1>Список студентов</h1>
+        <h1>Система пропусков общежития</h1>
         <p>Панель охранника</p>
     </div>
 </header>
 
-<div class="login-container">
-    <h2>Студенты общежития</h2>
+<main class="main">
 
-    <input type="search" id="search"
-           placeholder="Поиск по имени или фамилии...">
+    <div class="login-container">
 
-    <div class="student-list">
-        {% for student in students %}
-        <div class="student-item">
+        <h2>Вход для охранника</h2>
 
-            {% if student.photo %}
-            <img src="{{ student.photo }}" width="80" height="80"
-                 style="object-fit:cover;border-radius:10px;">
-            {% endif %}
+        <p>Введите логин и пароль для входа в систему</p>
 
-            <h3>{{ student.first_name }} {{ student.last_name }}</h3>
-            <p>Телефон: {{ student.phone or "Не указан" }}</p>
-            <p>Общежитие №{{ student.dormitory_number or "—" }}</p>
+        {% if error %}
+            <p style="color: red;">{{ error }}</p>
+        {% endif %}
 
-            <a href="/students/{{ student.id }}?source=guard">
-                Подробнее
-            </a>
-        </div>
-        {% else %}
-        <p>Студенты пока не добавлены.</p>
-        {% endfor %}
+        <form action="/login/guard" method="post">
+
+            <label for="username">Логин</label>
+            <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Введите логин"
+                required
+            >
+
+            <label for="password">Пароль</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Введите пароль"
+                required
+            >
+
+            <button type="submit" class="btn">
+                Войти
+            </button>
+
+        </form>
+
+        <a href="/">Назад на главную</a>
+
     </div>
 
-    <a href="/" class="btn">Назад</a>
-</div>
-
-<script>
-document.getElementById("search").addEventListener("input", function() {
-    const query = this.value.toLowerCase();
-
-    document.querySelectorAll(".student-item").forEach(item => {
-        item.style.display =
-            item.textContent.toLowerCase().includes(query) ? "" : "none";
-    });
-});
-</script>
+</main>
 
 </body>
 </html>
+
+
+

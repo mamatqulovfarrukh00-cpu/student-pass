@@ -35,6 +35,18 @@
         <p><b>Оплачено до:</b> {{ student.paid_until or "Не указано" }}</p>
         <p><b>Номер общежития:</b> {{ student.dormitory_number or "Не указан" }}</p>
 
+        {% if role == "admin" %}
+    <a href="/students/{{ student.id }}/edit" class="btn">
+        Редактировать
+    </a>
+    <form action="/students/{{ student.id }}/delete" method="post"
+      onsubmit="return confirm('Вы действительно хотите удалить студента?');">
+    <button type="submit" class="btn">
+        Удалить
+    </button>
+</form>
+        {% endif %}
+
         <a href="{{ '/guard/students' if source == 'guard' else '/students' }}"
    class="btn">Назад</a>
 
